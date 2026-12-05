@@ -21,6 +21,9 @@ theme = ["github.com/eddiewebb/hugo-resume"]
 
     sections = ["skills", "experience", "education"]
 
+[params.cloudflare]
+    analyticsToken = "1dd399ffe69f4861ad6c3cad0ed521b8"
+
 [[params.handles]]
     name = "GitHub"
     link = "https://github.com/davidalk/"
