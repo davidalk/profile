@@ -12,8 +12,8 @@ Personal profile website for David Al-Kanani, built with [Hugo](https://gohugo.i
 # Deploy: push to master — GitHub Actions builds and publishes
 git push origin master
 
-# Generate a PDF CV from the site's print layout (default: ~/Downloads/david-al-kanani-cv.pdf)
-scripts/build-cv-pdf.sh [output.pdf]
+# Generate a PDF CV from the site's print layout (default: ~/Downloads/david-al-kanani-cv.pdf); --no-intro leaves out the intro text
+scripts/build-cv-pdf.sh [--no-intro] [output.pdf]
 
 # Update theme to latest
 hugo mod get -u github.com/eddiewebb/hugo-resume
@@ -24,7 +24,7 @@ find ~/Library/Caches/hugo_cache -path "*/eddiewebb/hugo-resume*" -type f -not -
 
 ## Architecture
 
-Content comes from the JSON files in `data/`, not Markdown content pages; `params.sections` in `config.toml` toggles which sections appear.
+The intro text comes from `content/_index.md`; the skills, experience and education sections come from the JSON files in `data/`. `params.sections` in `config.toml` toggles which of those sections appear.
 
 ## Customizations (overriding the theme)
 
