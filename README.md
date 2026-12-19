@@ -39,7 +39,7 @@ This project uses the canonical Hugo approach for theme customizations: override
 
 | Location | Purpose |
 |----------|---------|
-| `layouts/_default/baseof.html` | Base template — identical to the theme's except it removes the footer section (credit link and git-commit line). After a theme update, re-copy and re-apply that change |
+| `layouts/_default/baseof.html` | Base template. Differs from the theme's in that it removes the footer section (credit link and git-commit line), pins the devicon stylesheet to a fixed version, and adds the Cloudflare Web Analytics beacon, a canonical link and JSON-LD Person schema. After a theme update, re-copy the theme's version and re-apply those changes |
 | `layouts/index.html` | Home page template with dynamic section rendering |
 | `layouts/partials/about.html` | About/header section |
 | `layouts/partials/portfolio/skills.html` | Skills section with fixed data access |
@@ -59,7 +59,7 @@ If you need to modify theme behavior:
 
 2. **For styling changes**: Add CSS rules to `static/css/resume-override.css`. This file loads after the theme's CSS, so your rules will take precedence.
 
-3. **For data format changes**: The theme originally used deprecated `hugo.Data` which has been fixed to use `.Site.Data`. If the theme updates and breaks data access again, modify the templates in `layouts/partials/portfolio/` to match the expected data format.
+3. **For data format changes**: The portfolio partials read the JSON files in `data/` through `hugo.Data`. If the theme updates and breaks data access again, modify the templates in `layouts/partials/portfolio/` to match the expected data format.
 
 ### Theme Structure Reference
 
